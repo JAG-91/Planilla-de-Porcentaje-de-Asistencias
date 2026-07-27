@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planilla de Porcentaje de Inasistencias</title>
+
+    <meta name="description"
+        content="Calculadora de porcentaje de inasistencia para alumnos.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>📋 Planilla de Porcentaje de Inasistencias</h1>
+
+</header>
+
+
+<main class="contenedor">
+
+    <!-- Clases efectivas -->
+
+    <section class="card">
+
+        <h2>Clases efectivas</h2>
+
+        <div class="campo">
+
+            <label for="totalClases">
+                Cantidad total de clases
+            </label>
+
+            <input
+                type="number"
+                id="totalClases"
+                min="1"
+                placeholder="Ejemplo: 82">
+
+        </div>
+
+    </section>
+
+    <!-- Gestión de planillas -->
+
+    <section class="card herramientas">
+
+        <div class="selectorPlanilla">
+
+            <label for="selectorPlanilla">Planilla actual</label>
+
+            <select id="selectorPlanilla"></select>
+
+            <input
+                type="text"
+                id="nombrePlanilla"
+                placeholder="Nombre de la nueva planilla">
+
+            <button id="btnNuevaPlanilla">Nueva planilla</button>
+
+        </div>
+
+        <div class="accionesPlanilla">
+
+            <button id="btnImprimir">Imprimir / PDF</button>
+
+            <button id="btnEliminarPlanilla" class="peligro">Eliminar planilla</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Estadísticas -->
+
+    <section class="estadisticas">
+
+        <div class="stat">
+
+            <span class="tituloStat">
+                Alumnos
+            </span>
+
+            <span id="cantidadAlumnos">
+                0
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="tituloStat">
+                Promedio
+            </span>
+
+            <span id="promedioCurso">
+                0%
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="tituloStat">
+                Mayor porcentaje
+            </span>
+
+            <span id="mayorPorcentaje">
+                —
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="tituloStat">
+                Menor porcentaje
+            </span>
+
+            <span id="menorPorcentaje">
+                —
+            </span>
+
+        </div>
+
+        <div class="stat">
+
+            <span class="tituloStat">
+                Última modificación
+            </span>
+
+            <span id="ultimaModificacion">
+                —
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- Buscador -->
+
+    <section class="card">
+
+        <input
+            type="text"
+            id="buscarAlumno"
+            placeholder="🔍 Buscar por nombre o apellido...">
+
+    </section>
+
+
+
+    <!-- Formulario -->
+
+    <section class="card">
+
+        <h2>Agregar alumno</h2>
+
+        <div class="formulario">
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Nombre (opcional)">
+
+            <input
+                type="text"
+                id="apellido"
+                placeholder="Apellido (opcional)">
+
+            <input
+                type="number"
+                id="inasistencias"
+                min="0"
+                placeholder="Inasistencias">
+
+            <button id="btnAgregar">
+
+                Agregar alumno
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Tabla -->
+
+    <section class="card tablaCard">
+
+        <div class="botonesTabla">
+
+            <label class="checkboxContenedor">
+                <input type="checkbox" id="seleccionarTodo">
+                <span>Seleccionar todo</span>
+            </label>
+
+            <button id="btnEliminarSeleccionados" class="peligro" disabled>
+                Eliminar seleccionados
+            </button>
+
+            <button id="btnDeshacer" class="btnDeshacer" disabled>
+                ↶ Deshacer
+            </button>
+
+        </div>
+
+        <div class="tablaResponsive">
+
+            <table id="tablaAlumnos">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="colCheck">
+                            <input type="checkbox" id="chkEncabezado" class="oculto">
+                        </th>
+
+                        <th>#</th>
+
+                        <th class="ordenable" data-columna="nombre">
+                            Nombre
+                        </th>
+
+                        <th class="ordenable" data-columna="apellido">
+                            Apellido
+                        </th>
+
+                        <th class="ordenable" data-columna="inasistencias">
+                            Inasistencias
+                        </th>
+
+                        <th class="ordenable" data-columna="porcentaje">
+                            %
+                        </th>
+
+                        <th>
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="cuerpoTabla">
+
+                    <!-- JS -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- Modal de edición -->
+
+<div id="modalEditar" class="modal oculto">
+
+    <div class="modalContenido">
+
+        <h2>Editar alumno</h2>
+
+        <input
+            type="text"
+            id="editarNombre"
+            placeholder="Nombre">
+
+        <input
+            type="text"
+            id="editarApellido"
+            placeholder="Apellido">
+
+        <input
+            type="number"
+            id="editarInasistencias"
+            placeholder="Inasistencias">
+
+        <div class="modalBotones">
+
+            <button id="guardarEdicion">
+
+                Guardar
+
+            </button>
+
+            <button id="cancelarEdicion">
+
+                Cancelar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Modal de impresión institucional -->
+
+<div id="modalImprimir" class="modal oculto">
+
+    <div class="modalContenido">
+
+        <h2>Imprimir planilla (Datos institucionales)</h2>
+
+        <input type="text" id="institucion" placeholder="Nombre de la institución">
+
+        <label for="logoInstitucion">Logo institucional (opcional)</label>
+        <input type="file" id="logoInstitucion" accept="image/*">
+
+        <input type="text" id="cursoImprimir" placeholder="Curso">
+
+        <input type="text" id="divisionImprimir" placeholder="División">
+
+        <input type="text" id="cicloImprimir" placeholder="Ciclo lectivo">
+
+        <input type="text" id="periodoImprimir" placeholder="Período (ej. 1.º trimestre)">
+
+        <input type="text" id="docenteImprimir" placeholder="Docente">
+
+        <input type="date" id="fechaImpresion">
+
+        <textarea id="observacionesImprimir" placeholder="Observaciones (opcional)" style="min-height:60px"></textarea>
+
+        <div class="modalBotones">
+
+            <button id="confirmarImprimir">Imprimir</button>
+
+            <button id="cancelarImprimir">Cancelar</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Notificación -->
+
+<div
+    id="toast"
+    class="toast">
+
+</div>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
